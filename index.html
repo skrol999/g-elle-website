@@ -23,6 +23,7 @@
       --ink-20:  rgba(251,248,255,0.28);
       --cream:   #1B1240;
       --accent:  #FFC4E6;
+      --title:   #FFB3DD;   /* section titles, same pink as the floating butterflies */
       /* ALL body text: Cormorant for that girly editorial feel */
       /* EP typography: Ballet (script), Higuen (serif), Blosta (labels).
          Marcellus and Italiana stand in for Higuen and Blosta until the font files are added. */
@@ -207,8 +208,8 @@
       font-style: normal;
       font-weight: 400;
       font-size: clamp(3.6rem, 8vw, 7.5rem);
-      color: var(--ink);
-      opacity: 0.3;
+      color: var(--title);
+      opacity: 0.95;
       line-height: 1.35;
       margin-bottom: 40px;
       display: block;
@@ -282,7 +283,7 @@
     .ep-feature { display: grid; grid-template-columns: 5fr 6fr; gap: 64px; align-items: start; margin-bottom: 110px; }
     .ep-art { aspect-ratio: 1; overflow: hidden; }
     .ep-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .ep-title { font-family: var(--script); font-weight: 400; font-size: clamp(3.4rem, 6vw, 5.4rem); line-height: 1.3; margin: 6px 0 12px; }
+    .ep-title { font-family: var(--script); font-weight: 400; color: var(--title); font-size: clamp(3.4rem, 6vw, 5.4rem); line-height: 1.3; margin: 6px 0 12px; }
     .ep-desc { font-family: var(--serif); font-size: 1.45rem; line-height: 1.6; margin-bottom: 30px; }
     .tracklist { list-style: none; counter-reset: t; border-top: 1px solid var(--ink-20); margin-bottom: 40px; }
     .tracklist li { counter-increment: t; display: grid; grid-template-columns: 44px 1fr; column-gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--ink-20); }
@@ -439,12 +440,27 @@
       opacity: 0.5;
       margin-top: -32px;
       margin-bottom: 44px;
+      text-align: center;
     }
+    .merch-layout { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: center; }
     .merch-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 24px;
     }
+    /* photo gallery: three shots overlapping, slightly off-balance */
+    .merch-gallery { position: relative; height: 640px; }
+    .merch-gallery figure {
+      position: absolute; margin: 0; width: 52%; aspect-ratio: 2/3; overflow: hidden;
+      border: 6px solid #FBF8FF;
+      box-shadow: 0 18px 40px rgba(27,18,64,0.35);
+      transition: transform 0.6s ease, z-index 0s;
+    }
+    .merch-gallery img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .merch-gallery .g1 { left: 0;   top: 16%; transform: rotate(-7deg); z-index: 2; }
+    .merch-gallery .g3 { right: 0;  top: 0;   transform: rotate(5deg);  z-index: 1; }
+    .merch-gallery .g2 { left: 27%; top: 30%; width: 50%; transform: rotate(-1.5deg); z-index: 3; }
+    .merch-gallery figure:hover { transform: rotate(0deg) scale(1.03); z-index: 4; }
     .merch-card { display: block; }
     .merch-img-wrap {
       position: relative;
@@ -730,7 +746,9 @@
       .ep-art { position: static; }
       .ep-desc { font-size: 1.2rem; }
       .videos-grid { grid-template-columns: 1fr 1fr; }
-      .merch-grid { grid-template-columns: 1fr; max-width: 420px; }
+      .merch-layout { grid-template-columns: 1fr; gap: 48px; }
+      .merch-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
+      .merch-gallery { height: 104vw; max-height: 600px; }
       .show-row { grid-template-columns: 1fr auto; gap: 12px; }
       .show-date { grid-column: 1 / -1; font-size: 0.9rem; }
       .contact-grid { grid-template-columns: 1fr; gap: 44px; }
@@ -753,8 +771,8 @@
   <nav id="nav">
     <div class="nav-links">
       <a href="#bio" data-i18n="nav_about">About</a>
-      <a href="#music" data-i18n="nav_music">Music</a>
       <a href="#merch" data-i18n="nav_shop">Shop</a>
+      <a href="#music" data-i18n="nav_music">Music</a>
       <a href="#shows" data-i18n="nav_shows">Shows</a>
       <a href="#contact" data-i18n="nav_contact">Contact</a>
     </div>
@@ -813,6 +831,47 @@
           <div class="stat"><span class="stat-num">7M</span><span class="stat-label" data-i18n="hs4">Likes</span></div>
         </div>
         <p class="stat-line"><span data-i18n="hs5">Performed at the Montreal International Jazz Festival</span><span class="dot">·</span><span data-i18n="hs6">Opened for Aya Nakamura at the Bell Centre</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOP — products live on the Shopify store (9q00gs-gm.myshopify.com), fulfilled via Tapstitch.
+       To change a product: update its link, the two image links, the size line and the price below (and in the translations). -->
+  <section id="merch">
+    <div class="wrap">
+      <span class="sec-label" data-i18n="sec_shop">Shop</span>
+      <span class="merch-sub" data-i18n="merch_sub">Sensitive Baddie Collection</span>
+      <div class="merch-layout">
+      <div class="merch-grid">
+
+        <a class="merch-card" href="https://9q00gs-gm.myshopify.com/products/sensitive-baddie-baby-tee-official" target="_blank" rel="noopener">
+          <div class="merch-img-wrap photo">
+            <img class="front" src="https://cdn.shopify.com/s/files/1/0858/3171/2988/files/df50a055a1f14fc091c2df443281e778.png?v=1791208653&width=900" alt="Sensitive Baddie Baby Tee (Official)" loading="lazy" />
+            <img class="back"  src="https://cdn.shopify.com/s/files/1/0858/3171/2988/files/4cc4da140b894b4a98cfe6f033300f0f.png?v=1791208654&width=900" alt="Sensitive Baddie Baby Tee (Official) — second view" loading="lazy" />
+          </div>
+          <div class="merch-name">Sensitive Baddie Baby Tee (Official)</div>
+          <div class="merch-hint" data-i18n="merch_hint1">White · Sizes S–XL</div>
+          <div class="merch-price" data-i18n="merch_price1">$34.50 CAD</div>
+          <span class="merch-btn" data-i18n="merch_btn">Shop Now</span>
+        </a>
+
+        <a class="merch-card" href="https://9q00gs-gm.myshopify.com/products/sensitive-baddie-baby-tee" target="_blank" rel="noopener">
+          <div class="merch-img-wrap photo">
+            <img class="front" src="https://cdn.shopify.com/s/files/1/0858/3171/2988/files/7a5d7918a2f44f2da3b74eb1d1d59791.png?v=1791208534&width=900" alt="Sensitive Baddie Baby Tee" loading="lazy" />
+            <img class="back"  src="https://cdn.shopify.com/s/files/1/0858/3171/2988/files/0df5e0f43a3b43d7a8c60a5f233d5b63.png?v=1791208534&width=900" alt="Sensitive Baddie Baby Tee — second view" loading="lazy" />
+          </div>
+          <div class="merch-name">Sensitive Baddie Baby Tee</div>
+          <div class="merch-hint" data-i18n="merch_hint2">White · Sizes S–3XL</div>
+          <div class="merch-price" data-i18n="merch_price2">$28.00 CAD</div>
+          <span class="merch-btn" data-i18n="merch_btn">Shop Now</span>
+        </a>
+
+      </div>
+      <div class="merch-gallery" aria-hidden="true">
+        <figure class="g1"><img src="merch-look1.jpg" alt="" loading="lazy" /></figure>
+        <figure class="g3"><img src="merch-look3.jpg" alt="" loading="lazy" /></figure>
+        <figure class="g2"><img src="merch-look2.jpg" alt="" loading="lazy" /></figure>
+      </div>
       </div>
     </div>
   </section>
@@ -1009,40 +1068,6 @@
     </div>
   </section>
 
-
-  <!-- SHOP — products live on the Shopify store (9q00gs-gm.myshopify.com), fulfilled via Tapstitch.
-       To change a product: update its link, the two image links, the size line and the price below (and in the translations). -->
-  <section id="merch">
-    <div class="wrap">
-      <span class="sec-label" data-i18n="sec_shop">Shop</span>
-      <span class="merch-sub" data-i18n="merch_sub">Sensitive Baddie Collection</span>
-      <div class="merch-grid">
-
-        <a class="merch-card" href="https://9q00gs-gm.myshopify.com/products/sensitive-baddie-baby-tee-official" target="_blank" rel="noopener">
-          <div class="merch-img-wrap photo">
-            <img class="front" src="https://cdn.shopify.com/s/files/1/0858/3171/2988/files/df50a055a1f14fc091c2df443281e778.png?v=1791208653&width=900" alt="Sensitive Baddie Baby Tee (Official)" loading="lazy" />
-            <img class="back"  src="https://cdn.shopify.com/s/files/1/0858/3171/2988/files/4cc4da140b894b4a98cfe6f033300f0f.png?v=1791208654&width=900" alt="Sensitive Baddie Baby Tee (Official) — second view" loading="lazy" />
-          </div>
-          <div class="merch-name">Sensitive Baddie Baby Tee (Official)</div>
-          <div class="merch-hint" data-i18n="merch_hint1">White · Sizes S–XL</div>
-          <div class="merch-price" data-i18n="merch_price1">$34.50 CAD</div>
-          <span class="merch-btn" data-i18n="merch_btn">Shop Now</span>
-        </a>
-
-        <a class="merch-card" href="https://9q00gs-gm.myshopify.com/products/sensitive-baddie-baby-tee" target="_blank" rel="noopener">
-          <div class="merch-img-wrap photo">
-            <img class="front" src="https://cdn.shopify.com/s/files/1/0858/3171/2988/files/7a5d7918a2f44f2da3b74eb1d1d59791.png?v=1791208534&width=900" alt="Sensitive Baddie Baby Tee" loading="lazy" />
-            <img class="back"  src="https://cdn.shopify.com/s/files/1/0858/3171/2988/files/0df5e0f43a3b43d7a8c60a5f233d5b63.png?v=1791208534&width=900" alt="Sensitive Baddie Baby Tee — second view" loading="lazy" />
-          </div>
-          <div class="merch-name">Sensitive Baddie Baby Tee</div>
-          <div class="merch-hint" data-i18n="merch_hint2">White · Sizes S–3XL</div>
-          <div class="merch-price" data-i18n="merch_price2">$28.00 CAD</div>
-          <span class="merch-btn" data-i18n="merch_btn">Shop Now</span>
-        </a>
-
-      </div>
-    </div>
-  </section>
 
   <!-- SHOWS -->
   <section id="shows">
